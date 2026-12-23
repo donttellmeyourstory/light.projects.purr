@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Love Motor: a purring cat on your chest</title>
+<meta name="description" content="Real purr recordings and a gentle vibration on your iPhone. Your first kitten is free.">
+<meta name="robots" content="noindex">
+<meta name="apple-itunes-app" content="app-id=6842863317">
+<meta property="og:title" content="Love Motor: a purring cat on your chest">
+<meta property="og:description" content="Your first kitten is free on the App Store.">
+<meta property="og:image" content="https://donttellmeyourstory.github.io/light.projects.purr/go/icon.jpg">
+<link rel="icon" href="icon.jpg">
+<script>
+/* Instagram's iPhone browser often stalls on App Store links, so there the page asks
+   Instagram to open the store link outside. Everywhere else it goes to the store directly. */
+var STORE = "https://apps.apple.com/us/app/love-motor-cat-on-your-chest/id6842863317";
+var ua = navigator.userAgent;
+var ios = /iPhone|iPad|iPod/.test(ua);
+var where = /Instagram/.test(ua) ? "ig" : /FBAN|FBAV/.test(ua) ? "fb" : /TikTok|musical_ly|BytedanceWebview/i.test(ua) ? "tt" : "web";
+var link = STORE;
+if (ios && where === "ig") link = "instagram://extbrowser/?url=" + encodeURIComponent(STORE);
+if (ios && where === "fb") link = "x-safari-" + STORE;
+/* Instagram ignores scripted redirects on load but follows a meta refresh. */
+if (ios && where === "ig") document.write('<meta http-equiv="refresh" content="0;url=' + link + '">');
+else if (ios && where === "web") location.replace(STORE);
+</script>
+<style>
+ *{box-sizing:border-box}
+ body{margin:0;min-height:100vh;min-height:100svh;display:flex;align-items:center;justify-content:center;background:#1b1c20;color:#f3e6c8;font:18px/1.45 -apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;text-align:center}
+ main{width:100%;max-width:400px;padding:32px 24px}
+ img{width:132px;height:132px;border-radius:30px}
+ h1{font-size:30px;line-height:1.15;margin:22px 0 10px}
+ p{margin:0 0 24px;color:#d8ccb0}
+ .btn{display:block;padding:18px;border-radius:16px;background:#e2bf7a;color:#1b1c20;font-size:20px;font-weight:700;text-decoration:none}
+ .hint{margin:20px 0 0;font-size:16px}
+ [hidden]{display:none}
+</style>
+</head>
+<body>
+<main>
+ <img src="icon.jpg" alt="">
+ <h1>A purring cat on your chest</h1>
+ <p>Your first kitten is free.</p>
+ <a class="btn" id="get" href="https://apps.apple.com/us/app/love-motor-cat-on-your-chest/id6842863317">Open the App Store</a>
+ <p class="hint" id="hint" hidden>Nothing happened? Tap ••• in the corner and choose “Open in external browser”, or search “Love Motor” in the App Store.</p>
+ <p class="hint" id="iphone" hidden>Love Motor is an iPhone app. Open this page on your iPhone.</p>
+</main>
+<script>
+document.getElementById("get").href = link;
+document.getElementById("hint").hidden = !(ios && where !== "web");
+document.getElementById("iphone").hidden = ios;
+</script>
+</body>
+</html>
