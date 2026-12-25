@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-NMZXxKSBO72Z71vkkuP081BrPgJHP72tbOhz7/kFiIQ='; style-src 'unsafe-inline'; img-src 'self'; media-src 'self'; font-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#0b0c0e">
+<meta name="description" content="A year of Love Motor Premium for friends. It doesn’t renew, so you won’t be charged.">
+<meta property="og:title" content="Free kittens">
+<meta property="og:description" content="A year of Love Motor Premium for friends. It doesn’t renew, so you won’t be charged.">
+<meta property="og:image" content="https://donttellmeyourstory.github.io/light.projects.purr/friends/share.jpg">
+<meta property="og:url" content="https://donttellmeyourstory.github.io/light.projects.purr/friends/">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<title>Free kittens · Love Motor</title>
+<link rel="icon" href="icon.png">
+<style>
+@font-face{font-family:Cormorant;src:url(cormorant.woff2) format("woff2");font-weight:600;font-display:swap;unicode-range:U+0000-024F,U+2000-206F}
+@font-face{font-family:Cormorant;src:url(cormorant-cyr.woff2) format("woff2");font-weight:600;font-display:swap;unicode-range:U+0301,U+0400-045F,U+0490-0491}
+*{box-sizing:border-box}
+html{background:#0b0c0e}
+body{margin:0;color:#eef0f2;font:15px/1.4 -apple-system,BlinkMacSystemFont,Inter,"Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased;
+background:#0b0c0e}
+main{position:relative;min-height:100svh;max-width:520px;margin:auto;display:flex;flex-direction:column;align-items:center;overflow:clip;
+padding:calc(env(safe-area-inset-top) + 26px) 24px calc(env(safe-area-inset-bottom) + 18px)}
+h1{position:relative;z-index:2;margin:0;font:600 clamp(46px,14.5vw,64px)/1 Cormorant,ui-serif,"New York",Georgia,serif;letter-spacing:-.01em;padding-bottom:.12em;
+background:linear-gradient(#f6e3b4,#e2c27f 55%,#b8924f);-webkit-background-clip:text;background-clip:text;color:transparent}
+/* the square-ish crop holds kittens + box; the clip melts into the black aura */
+.stage{position:relative;flex:1 1 auto;width:min(100vw,520px,47svh);aspect-ratio:3/4;margin:-14px 0 -26px;padding:0;border:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent;min-height:0;max-height:calc(min(100vw,520px,47svh)*1.334)}
+.stage img,.stage video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 50%;
+-webkit-mask:linear-gradient(90deg,transparent 0,rgba(0,0,0,.55) 7%,#000 16%,#000 86%,rgba(0,0,0,.6) 95%,transparent),linear-gradient(transparent 0,#000 26%,#000 78%,transparent);-webkit-mask-composite:source-in;
+mask:linear-gradient(90deg,transparent 0,rgba(0,0,0,.55) 7%,#000 16%,#000 86%,rgba(0,0,0,.6) 95%,transparent),linear-gradient(transparent 0,#000 26%,#000 78%,transparent);mask-composite:intersect}
+.stage::before{content:"";position:absolute;inset:4% 4% 20%;border-radius:50%;background:#e2c27f;filter:blur(60px);opacity:.05;transition:opacity .6s}
+.on .stage::before{opacity:.34;animation:breathe 3.6s ease-in-out infinite}
+@keyframes breathe{50%{opacity:.2}}
+.btn{position:relative;z-index:2;display:flex;align-items:center;justify-content:center;gap:10px;width:100%;max-width:400px;height:58px;flex:none;border-radius:29px;font:600 19px/1 -apple-system,BlinkMacSystemFont,Inter,"Helvetica Neue",Arial,sans-serif;text-decoration:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.gold{color:#23201a;background:linear-gradient(100deg,#c7a35d,#f3dfae 45%,#d9b871 70%,#b38c4a);box-shadow:0 8px 28px rgba(226,194,127,.18),inset 0 1px 0 rgba(255,255,255,.45)}
+.plain{margin-top:12px;color:#fff;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.22)}
+.btn:active{transform:scale(.985)}
+.btn:focus-visible,.stage:focus-visible{outline:3px solid #f3dfae;outline-offset:3px}
+.plain svg{width:20px;height:20px;fill:currentColor}
+.plain .s2,.on .plain .s1{display:none}.on .plain .s2{display:flex}
+.s1,.s2{display:flex;align-items:center;gap:10px}
+.small{margin:14px 0 0;color:#a9afb8;font-size:13px;text-align:center;text-wrap:balance}
+.small a{color:#e8cd92}
+.desk{display:none}
+.notphone .gold{display:none}.notphone .desk{display:flex;align-items:center;gap:16px;text-align:left;max-width:400px;color:#eef0f2;font-size:17px;font-weight:600}
+.desk img{width:112px;border-radius:14px}
+@media (prefers-reduced-motion:reduce){.on .stage::before{animation:none}}
+.faq{max-width:448px;margin:auto;padding:30px 24px calc(env(safe-area-inset-bottom) + 40px)}
+.faq header{display:flex;align-items:baseline;justify-content:space-between;gap:16px;margin-bottom:10px}
+.faq h2{margin:0;font:600 34px/1.1 Cormorant,ui-serif,"New York",Georgia,serif;color:#e8cd92}
+.lang{flex:none;padding:12px 0 12px 12px;border:0;background:none;color:#e8cd92;font:inherit;text-decoration:underline;cursor:pointer}
+details{border-top:1px solid rgba(232,205,146,.28)}details:last-child{border-bottom:1px solid rgba(232,205,146,.28)}
+summary{display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:56px;padding:14px 0;font-size:17px;font-weight:600;line-height:1.3;cursor:pointer;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"";flex:none;width:9px;height:9px;margin-right:4px;border:solid #e8cd92;border-width:0 2px 2px 0;transform:rotate(45deg)}
+details[open] summary::after{transform:rotate(-135deg)}
+details p{margin:0 0 16px;color:#c3c8cf;font-size:16px;line-height:1.5}
+details a{color:#e8cd92}
+summary:focus-visible,.lang:focus-visible,a:focus-visible{outline:3px solid #f3dfae;outline-offset:3px;border-radius:6px}
+[lang=ru].t,.ru [lang=en].t{display:none}.ru [lang=ru].t{display:block}.ru .small [lang=ru].t,.ru .lang [lang=ru].t{display:inline}
+</style>
+</head>
+<body>
+<main id="m">
+<h1>Free kittens</h1>
+<button class="stage" id="cats" aria-label="Four kittens in a cardboard box. Tap to hear them purr."><video id="v" src="kittens.mp4" poster="kittens.jpg" autoplay muted loop playsinline preload="auto" disablepictureinpicture></video></button>
+<a class="btn gold" href="https://apps.apple.com/redeem?ctx=offercodes&amp;id=6842863317&amp;code=PURRQW89VTN4CWB7">Get free kittens</a>
+<div class="desk"><img src="qr.png" alt="QR code for this page"><span>Scan with your iPhone to get free kittens</span></div>
+<button class="btn plain" id="purr"><span class="s1"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 7.5h3L10.5 3.6v12.8L6 12.5H3z"/><path d="M13 7a4.2 4.2 0 0 1 0 6M15.2 4.6a7.6 7.6 0 0 1 0 10.8" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>Hear them purr</span><span class="s2"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="4" y="4" width="12" height="12" rx="2.5"/></svg>Stop</span></button>
+<p class="small"><span class="t" lang="en">Free for one year. It doesn’t renew, so you won’t be charged. <a href="#faq">Questions</a></span><span class="t" lang="ru">Бесплатно на год. Не продлевается, поэтому деньги не спишутся. <a href="#faq">Вопросы</a></span></p>
+</main>
+<section class="faq" id="faq" aria-labelledby="faqt">
+<header><h2 id="faqt"><span class="t" lang="en">Questions</span><span class="t" lang="ru">Вопросы</span></h2><button class="lang" id="lang"><span class="t" lang="en"><span lang="ru">По-русски</span></span><span class="t" lang="ru"><span lang="en">In English</span></span></button></header>
+<div class="t" lang="en">
+<details><summary>Is it really free?</summary><p>Yes. You get Love Motor Premium for one year at no cost: all four cats, fine-tuning of the purr, and cats you create yourself.</p></details>
+<details><summary>What happens after a year?</summary><p>Premium simply ends. Auto-renewal is turned off for this gift, so you won’t be charged and there is nothing to cancel. The app stays on your iPhone, and Truffle, the black cat, keeps purring for free.</p></details>
+<details><summary>Do I need to add a card?</summary><p>The gift itself costs nothing. Apple may ask you to sign in to your Apple Account, and it may ask some accounts for a payment method. That is Apple’s own check, and this gift won’t charge it.</p></details>
+<details><summary>How do I get my kittens?</summary><p>Tap “Get free kittens” on your iPhone. The App Store opens with the gift, and you confirm it there. If you don’t have the app yet, Apple offers to install it. Then open Love Motor and choose a cat.</p></details>
+<details><summary>The cats are still locked. What should I do?</summary><p>Open the Premium screen in the app and tap “Restore purchase”. Use the same Apple Account you accepted the gift with.</p></details>
+<details><summary>Who can get the gift?</summary><p>Anyone with an iPhone on iOS 17 or later who hasn’t had Love Motor Premium before. It’s one gift per person. The app isn’t available in the App Store of mainland China.</p></details>
+<details><summary>Until when can I get it?</summary><p>Until 6 January 2027, or earlier if all the gifts are taken. Your free year starts on the day you accept the gift.</p></details>
+<details><summary>Where can I see when my year ends?</summary><p>On your iPhone, open Settings, tap your name, then Subscriptions, then Love Motor.</p></details>
+<details><summary>Is it safe?</summary><p>Yes. The gift is given by Apple in the App Store. This page never asks for your name, card or password, and it doesn’t collect data. Read our <a href="../privacy.html">privacy policy</a>.</p></details>
+<details><summary>Something doesn’t work</summary><p>Write to <a href="mailto:light.projects.support@gmail.com">light.projects.support@gmail.com</a> and we’ll help.</p></details>
+</div>
+<div class="t" lang="ru">
+<details><summary>Это правда бесплатно?</summary><p>Да. Вы получаете Love Motor Premium на год бесплатно: всех четырёх котов, тонкую настройку мурчания и своих собственных котов.</p></details>
+<details><summary>Что будет через год?</summary><p>Premium просто закончится. Автопродление у этого подарка выключено, поэтому деньги не спишутся и отменять ничего не нужно. Приложение останется на iPhone, а чёрный кот Truffle будет мурчать бесплатно и дальше.</p></details>
+<details><summary>Нужно ли привязывать карту?</summary><p>Сам подарок ничего не стоит. Apple может попросить войти в аккаунт Apple, а у некоторых аккаунтов может запросить способ оплаты. Это проверка самой Apple, за подарок с него ничего не спишут.</p></details>
+<details><summary>Как получить котят?</summary><p>Нажмите «Get free kittens» на iPhone. Откроется App Store с подарком, там его нужно подтвердить. Если приложения ещё нет, Apple предложит его установить. Потом откройте Love Motor и выберите кота.</p></details>
+<details><summary>Коты всё ещё закрыты. Что делать?</summary><p>Откройте в приложении экран Premium и нажмите «Restore purchase». Аккаунт Apple должен быть тот же, на который вы получили подарок.</p></details>
+<details><summary>Кто может получить подарок?</summary><p>Все, у кого iPhone с iOS 17 или новее и кто раньше не оформлял Love Motor Premium. Один подарок на человека. В App Store материкового Китая приложения нет.</p></details>
+<details><summary>До какого числа можно получить?</summary><p>До 6 января 2027 года или раньше, если подарки закончатся. Бесплатный год начинается в день, когда вы приняли подарок.</p></details>
+<details><summary>Где посмотреть, когда закончится год?</summary><p>На iPhone откройте «Настройки», нажмите на своё имя, затем «Подписки» и Love Motor.</p></details>
+<details><summary>Это безопасно?</summary><p>Да. Подарок выдаёт сама Apple в App Store. Эта страница не спрашивает имя, карту или пароль и не собирает данные. Вот наша <a href="../privacy.html">политика конфиденциальности</a> на английском.</p></details>
+<details><summary>Что-то не получается</summary><p>Напишите на <a href="mailto:light.projects.support@gmail.com">light.projects.support@gmail.com</a>, и мы поможем.</p></details>
+</div>
+</section>
+<script>
+if(!/iPhone|iPod/.test(navigator.userAgent))document.documentElement.classList.add('notphone');
+const v=document.getElementById('v');v.muted=true;const still=matchMedia('(prefers-reduced-motion:reduce)').matches;if(still){v.autoplay=false;v.pause()}
+const go=()=>{if(!still)v.play().catch(()=>{})};go(); // Low Power Mode blocks autoplay: the first tap starts it
+const m=document.getElementById('m');let ctx,buf,gain,timer,on=false;
+const file=fetch('purr.m4a').then(r=>r.arrayBuffer()).catch(()=>null);
+const FADE=1; // each recording plays whole; only its ends overlap
+function play(at){if(!on)return;const s=ctx.createBufferSource(),g=ctx.createGain(),d=buf.duration;s.buffer=buf;
+ g.gain.setValueAtTime(0,at);g.gain.linearRampToValueAtTime(1,at+FADE);g.gain.setValueAtTime(1,at+d-FADE);g.gain.linearRampToValueAtTime(0,at+d);
+ s.connect(g).connect(gain);s.start(at);timer=setTimeout(()=>play(at+d-FADE),(at+d-FADE-ctx.currentTime-3)*1000)}
+async function toggle(){
+ go();
+ if(on){on=false;m.classList.remove('on');clearTimeout(timer);if(gain){const g=gain;g.gain.setTargetAtTime(0,ctx.currentTime,.12);setTimeout(()=>g.disconnect(),700)}return}
+ on=true;m.classList.add('on');
+ try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(e){}
+ ctx=ctx||new (window.AudioContext||webkitAudioContext)();ctx.resume();
+ if(!buf){const f=await file;if(!f){on=false;m.classList.remove('on');return}buf=await ctx.decodeAudioData(f)}
+ if(!on)return;gain=ctx.createGain();gain.connect(ctx.destination);play(ctx.currentTime+.05)}
+document.getElementById('cats').onclick=document.getElementById('purr').onclick=toggle;
+const root=document.documentElement;root.classList.toggle('ru',/^ru/i.test(navigator.language));
+document.getElementById('lang').onclick=()=>root.classList.toggle('ru');
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)go();else if(on)toggle()});
+</script>
+</body>
+</html>
