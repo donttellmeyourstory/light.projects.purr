@@ -18,6 +18,9 @@ var STORE = "https://apps.apple.com/us/app/love-motor-cat-on-your-chest/id684286
 var ua = navigator.userAgent;
 var ios = /iPhone|iPad|iPod/.test(ua);
 var where = /Instagram/.test(ua) ? "ig" : /FBAN|FBAV/.test(ua) ? "fb" : /TikTok|musical_ly|BytedanceWebview/i.test(ua) ? "tt" : "web";
+/* Apple campaign link: App Store Connect > Analytics > Campaigns shows page views and installs per "ct". */
+var src = (location.search.match(/[?&]c=([a-z0-9_]{1,30})/i) || [])[1] || ("meta_" + where);
+STORE += "?pt=129711916&ct=" + encodeURIComponent(src) + "&mt=8";
 var link = STORE;
 if (ios && where === "ig") link = "instagram://extbrowser/?url=" + encodeURIComponent(STORE);
 if (ios && where === "fb") link = "x-safari-" + STORE;
@@ -42,7 +45,7 @@ else if (ios && where === "web") location.replace(STORE);
  <img src="icon.jpg" alt="">
  <h1>A purring cat on your chest</h1>
  <p>Your first kitten is free.</p>
- <a class="btn" id="get" href="https://apps.apple.com/us/app/love-motor-cat-on-your-chest/id6842863317">Open the App Store</a>
+ <a class="btn" id="get" href="https://apps.apple.com/us/app/love-motor-cat-on-your-chest/id6842863317?pt=129711916&ct=go_page&mt=8">Open the App Store</a>
  <p class="hint" id="hint" hidden>Nothing happened? Tap ••• in the corner and choose “Open in external browser”, or search “Love Motor” in the App Store.</p>
  <p class="hint" id="iphone" hidden>Love Motor is an iPhone app. Open this page on your iPhone.</p>
 </main>
