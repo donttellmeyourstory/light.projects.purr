@@ -22,10 +22,14 @@ var where = /Instagram/.test(ua) ? "ig" : /FBAN|FBAV/.test(ua) ? "fb" : /TikTok|
 var src = (location.search.match(/[?&]c=([a-z0-9_]{1,30})/i) || [])[1] || ("meta_" + where);
 STORE += "?pt=129711916&ct=" + encodeURIComponent(src) + "&mt=8";
 var link = STORE;
+/* v3: Instagram keeps the v2 route (Irina checked it on her iPhone 28.12: works).
+   Inside Facebook's iPhone browser (and TikTok's) the page now opens the App Store app at once
+   with itms-apps:// instead of waiting for a second tap. The button stays as the fallback. */
+var APPSTORE = STORE.replace(/^https:/, "itms-apps:");
 if (ios && where === "ig") link = "instagram://extbrowser/?url=" + encodeURIComponent(STORE);
-if (ios && where === "fb") link = "x-safari-" + STORE;
-/* Instagram ignores scripted redirects on load but follows a meta refresh. */
+else if (ios && where !== "web") link = APPSTORE;
 if (ios && where === "ig") document.write('<meta http-equiv="refresh" content="0;url=' + link + '">');
+else if (ios && where !== "web") setTimeout(function(){ location.href = APPSTORE; }, 50);
 else if (ios && where === "web") location.replace(STORE);
 </script>
 <style>
